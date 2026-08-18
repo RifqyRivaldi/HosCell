@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HoS Cellular - Sistem Kasir & Service</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ===== CSS UNTUK LOGO ===== -->
+    <style>
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .logo-text .store-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        .logo-text .store-phone {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        .print-logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .print-logo img {
+            max-width: 80px;
+            height: auto;
+        }
+        .print-store-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 4px 0 2px 0;
+        }
+        .print-store-phone {
+            font-size: 12px;
+            color: #666;
+        }
+        .print-store-address {
+            font-size: 11px;
+            color: #999;
+        }
+        .custom-text {
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 8px 0;
+            border-left: 3px solid #4361ee;
+            font-style: italic;
+        }
+        
+        /* ===== DARK MODE STYLE UNTUK INDEX ===== */
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --bg-sidebar: #1e293b;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --shadow-color: rgba(0,0,0,0.3);
+            --shadow-lg-color: rgba(0,0,0,0.5);
+            --bg-input: #0f172a;
+            --bg-hover: #334155;
+            --bg-modal: rgba(0,0,0,0.8);
+            --bg-empty: #1e293b;
+        }
+        
+        [data-theme="dark"] body {
+            background: var(--bg-body);
+            color: var(--text-primary);
+        }
+        
+        [data-theme="dark"] .sidebar {
+            background: var(--bg-sidebar);
+            border-color: var(--border-color);
+        }
+        
+        [data-theme="dark"] .sidebar-brand span {
+            color: var(--text-primary);
+        }
+        
+        [data-theme="dark"] .sidebar-menu a {
+            color: var(--text-secondary);
+        }
+        
+        [data-theme="dark"] .sidebar-menu a:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+        
+        [data-theme="dark"] .stat-card,
+        [data-theme="dark"] .chart-container,
+        [data-theme="dark"] .table-container,
+        [data-theme="dark"] .service-card,
+        [data-theme="dark"] .transaction-item,
+        [data-theme="dark"] .report-card {
+            background: var(--bg-card);
+            border-color: var(--border-color);
+            box-shadow: 0 4px 6px var(--shadow-color);
+        }
+        
+        [data-theme="dark"] .header-search {
+            background: var(--bg-card);
+            border-color: var(--border-color);
+        }
+        
+        [data-theme="dark"] .header-search input {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+        
+        [data-theme="dark"] .header-user span {
+            color: var(--text-primary);
+        }
+        
+        [data-theme="dark"] thead {
+            background: var(--bg-hover);
+        }
+        
+        [data-theme="dark"] th {
+            color: var(--text-secondary);
+        }
+        
+        [data-theme="dark"] td {
+            border-color: var(--border-color);
+        }
+        
+        [data-theme="dark"] .form-control {
+            background: var(--bg-input);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        [data-theme="dark"] .modal {
+            background: var(--bg-modal);
+        }
+        
+        [data-theme="dark"] .modal-content {
+            background: var(--bg-card);
+        }
+        
+        [data-theme="dark"] .chart-placeholder {
+            background: var(--bg-empty);
+            border-color: var(--border-color);
+        }
+        
+        [data-theme="dark"] .btn-secondary {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+        
+        [data-theme="dark"] .btn-secondary:hover {
+            background: var(--border-color);
+        }
+        
+        [data-theme="dark"] .empty-state {
+            color: var(--text-secondary);
+        }
+        
+        [data-theme="dark"] .empty-state h3 {
+            color: var(--text-primary);
+        }
+        
+        [data-theme="dark"] .toast {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        [data-theme="dark"] .toast.success {
+            background: #065f46;
+            color: #d1fae5;
+        }
+        
+        [data-theme="dark"] .toast.error {
+            background: #991b1b;
+            color: #fee2e2;
+        }
+        
+        [data-theme="dark"] .toast.warning {
+            background: #92400e;
+            color: #fef3c7;
+        }
+        
+        [data-theme="dark"] .theme-toggle {
+            background: var(--bg-card);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        [data-theme="dark"] .theme-toggle:hover {
+            background: var(--bg-hover);
+        }
+        
+        [data-theme="dark"] .status-badge {
+            background: var(--bg-hover);
+            color: var(--text-secondary);
+        }
+        
+        [data-theme="dark"] .status-badge.success {
+            background: #065f46;
+            color: #d1fae5;
+        }
+        
+        [data-theme="dark"] .status-badge.warning {
+            background: #92400e;
+            color: #fef3c7;
+        }
+        
+        [data-theme="dark"] .status-badge.danger {
+            background: #991b1b;
+            color: #fee2e2;
+        }
+        
+        [data-theme="dark"] .status-badge.info {
+            background: #1e40af;
+            color: #dbeafe;
+        }
+        
+        /* ===== THEME TOGGLE BUTTON ===== */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color, #e2e8f0);
+            background: var(--bg-card, #ffffff);
+            color: var(--text-primary, #1e293b);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .theme-toggle:hover {
+            background: var(--bg-hover, #f1f5f9);
+        }
+        
+        .theme-toggle i {
+            font-size: 18px;
+        }
+        
+        @media (max-width: 768px) {
+            .theme-toggle span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-mobile-alt"></i>
+            <span>HoS Cellular</span>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="#" data-page="dashboard" class="active">
+                <i class="fas fa-home"></i> <span>Dashboard</span>
+            </a>
+            <a href="#" data-page="customer">
+                <i class="fas fa-users"></i> <span>Data Customer</span>
+            </a>
+            <a href="#" data-page="service">
+                <i class="fas fa-tools"></i> <span>Service HP</span>
+            </a>
+            <a href="#" data-page="products">
+                <i class="fas fa-box"></i> <span>Produk</span>
+            </a>
+            <a href="#" data-page="transactions">
+                <i class="fas fa-shopping-cart"></i> <span>Transaksi</span>
+            </a>
+            <a href="#" data-page="reports">
+                <i class="fas fa-chart-bar"></i> <span>Laporan</span>
+            </a>
+            <a href="#" data-page="settings">
+                <i class="fas fa-cog"></i> <span>Pengaturan</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari..." id="searchInput">
+                </div>
+                
+                <!-- ===== TOMBOL DARK MODE ===== -->
+                <button class="theme-toggle" onclick="App.toggleDarkMode()" title="Toggle Dark Mode (Ctrl+Shift+D)">
+                    <i class="fas fa-moon"></i>
+                    <span id="themeLabel">Mode</span>
+                </button>
+                <!-- ===== END DARK MODE ===== -->
+                
+                <div class="header-notification">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">5</span>
+                </div>
+                <div class="header-user">
+                    <img src="https://ui-avatars.com/api/?name=HENDRA&background=4361ee&color=fff&size=40" alt="Admin">
+                    <span>HENDRA</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Container -->
+        <div class="page-content" id="pageContainer"></div>
+    </div>
+
+    <!-- ===== MODAL CONTAINER ===== -->
+    <div id="modalContainer"></div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <!-- Data -->
+    <script src="js/data.js"></script>
+    
+    <!-- Components -->
+    <script src="js/components/modal.js"></script>
+    <script src="js/components/printer.js"></script>
+    <script src="js/components/cart.js"></script>
+    <script src="js/components/bluetooth-printer.js"></script>
+    
+    <!-- Pages -->
+    <script src="js/pages/dashboard.js"></script>
+    <script src="js/pages/customer.js"></script>
+    <script src="js/pages/service.js"></script>
+    <script src="js/pages/products.js"></script>
+    <script src="js/pages/transactions.js"></script>
+    <script src="js/pages/reports.js"></script>
+    <script src="js/pages/settings.js"></script>
+    
+    <!-- Main App -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

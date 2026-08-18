@@ -1,0 +1,93 @@
+/**
+ * DATA STORE - HoS Cellular
+ */
+
+const AppData = {
+    company: {
+        name: 'HoS Cellular',
+        address: 'Jl. Merdeka No. 123, Jakarta',
+        phone: '0812-3456-7890',
+        email: 'info@hoscellular.com',
+        website: 'www.hoscellular.com',
+        // Logo dalam bentuk base64 atau URL
+        logo: '', // Kosongkan, akan diisi oleh user
+        logoUrl: '' // URL logo jika menggunakan link
+    },
+    customers: [
+        { id: 'C001', name: 'Budi Santoso', phone: '0812-3456-7890', address: 'Jl. Merdeka No. 10, Jakarta', total: 5500000, joinDate: '2026-01-15' },
+        { id: 'C002', name: 'Ani Wijaya', phone: '0813-9876-5432', address: 'Jl. Sudirman No. 25, Bandung', total: 8200000, joinDate: '2026-02-20' },
+        { id: 'C003', name: 'Rudi Hermawan', phone: '0821-5555-6666', address: 'Jl. Gatot Subroto No. 8, Surabaya', total: 3750000, joinDate: '2026-03-10' },
+        { id: 'C004', name: 'Siti Rahayu', phone: '0852-7777-8888', address: 'Jl. Thamrin No. 15, Medan', total: 9200000, joinDate: '2026-04-05' },
+        { id: 'C005', name: 'Agus Pratama', phone: '0811-2222-3333', address: 'Jl. Diponegoro No. 7, Yogyakarta', total: 2100000, joinDate: '2026-05-12' }
+    ],
+
+    products: [
+        { id: 'PRD001', name: 'iPhone 15 Pro Max', category: 'Smartphone', price: 15999000, stock: 5, unit: 'unit' },
+        { id: 'PRD002', name: 'iPhone 15 Pro', category: 'Smartphone', price: 12999000, stock: 8, unit: 'unit' },
+        { id: 'PRD003', name: 'Samsung Galaxy S24 Ultra', category: 'Smartphone', price: 13999000, stock: 6, unit: 'unit' },
+        { id: 'PRD004', name: 'Samsung Galaxy S24', category: 'Smartphone', price: 11999000, stock: 10, unit: 'unit' },
+        { id: 'PRD005', name: 'Xiaomi 14 Pro', category: 'Smartphone', price: 8999000, stock: 12, unit: 'unit' },
+        { id: 'PRD006', name: 'Oppo Find X7', category: 'Smartphone', price: 7999000, stock: 15, unit: 'unit' },
+        { id: 'PRD007', name: 'Charger 33W GaN', category: 'Aksesoris', price: 350000, stock: 20, unit: 'pcs' },
+        { id: 'PRD008', name: 'Power Bank 10000mAh', category: 'Aksesoris', price: 250000, stock: 15, unit: 'pcs' },
+        { id: 'PRD009', name: 'Case Silicon iPhone 15', category: 'Aksesoris', price: 75000, stock: 30, unit: 'pcs' },
+        { id: 'PRD010', name: 'Screen Protector', category: 'Aksesoris', price: 50000, stock: 50, unit: 'pcs' }
+    ],
+
+    services: [
+        { id: 'SVC001', customer: 'Budi Santoso', phone: 'iPhone 15 Pro Max', issue: 'Layar retak dan baterai cepat habis', date: '2026-08-17', estimate: 3, cost: 1500000, status: 'Proses', progress: 70, notes: 'Menunggu part layar' },
+        { id: 'SVC002', customer: 'Ani Wijaya', phone: 'Samsung Galaxy S24', issue: 'Tidak bisa charging dan mati total', date: '2026-08-15', estimate: 2, cost: 850000, status: 'Selesai', progress: 100, notes: 'Sudah selesai, siap diambil' },
+        { id: 'SVC003', customer: 'Rudi Hermawan', phone: 'Xiaomi 14 Pro', issue: 'Speaker rusak dan mikrofon tidak berfungsi', date: '2026-08-18', estimate: 1, cost: 400000, status: 'Menunggu', progress: 20, notes: 'Menunggu persetujuan customer' },
+        { id: 'SVC004', customer: 'Siti Rahayu', phone: 'Oppo Find X7', issue: 'Kamera belakang buram dan fokus error', date: '2026-08-16', estimate: 2, cost: 600000, status: 'Proses', progress: 45, notes: 'Dalam perbaikan' }
+    ],
+
+    transactions: [
+        { id: 'INV001', customer: 'Budi Santoso', date: '2026-08-17 14:30', items: [{ product: 'iPhone 15 Pro', qty: 2, price: 12999000 }], subtotal: 25998000, tax: 2859780, total: 28857780, payment: 'Tunai', cash: 29000000, change: 142220, status: 'Lunas', cashier: 'Admin' },
+        { id: 'INV002', customer: 'Ani Wijaya', date: '2026-08-17 13:15', items: [{ product: 'Samsung Galaxy S24', qty: 1, price: 11999000 }], subtotal: 11999000, tax: 1319890, total: 13318890, payment: 'Transfer', cash: 13318890, change: 0, status: 'Lunas', cashier: 'Admin' },
+        { id: 'INV003', customer: 'Rudi Hermawan', date: '2026-08-17 11:45', items: [{ product: 'Xiaomi 14 Pro', qty: 1, price: 8999000 }, { product: 'Case Silicon iPhone 15', qty: 2, price: 75000 }], subtotal: 9149000, tax: 1006390, total: 10155390, payment: 'Tunai', cash: 10200000, change: 44610, status: 'Lunas', cashier: 'Admin' },
+        { id: 'INV004', customer: 'Siti Rahayu', date: '2026-08-16 16:20', items: [{ product: 'iPhone 15 Pro Max', qty: 1, price: 15999000 }, { product: 'Charger 33W GaN', qty: 2, price: 350000 }], subtotal: 16699000, tax: 1836890, total: 18535890, payment: 'Kartu Kredit', cash: 18535890, change: 0, status: 'Lunas', cashier: 'Admin' },
+        { id: 'INV005', customer: 'Agus Pratama', date: '2026-08-16 10:00', items: [{ product: 'Power Bank 10000mAh', qty: 1, price: 250000 }], subtotal: 250000, tax: 27500, total: 277500, payment: 'Tunai', cash: 300000, change: 22500, status: 'Lunas', cashier: 'Admin' }
+    ],
+    
+
+    // Helper functions
+    getNextId: function(prefix, collection) {
+        const numbers = collection.map(item => parseInt(item.id.replace(prefix, '')));
+        const max = numbers.length > 0 ? Math.max(...numbers) : 0;
+        return prefix + String(max + 1).padStart(3, '0');
+    },
+
+    getCustomerById: function(id) {
+        return this.customers.find(c => c.id === id);
+    },
+
+    getProductById: function(id) {
+        return this.products.find(p => p.id === id);
+    },
+
+    getServiceById: function(id) {
+        return this.services.find(s => s.id === id);
+    },
+
+    getTransactionById: function(id) {
+        return this.transactions.find(t => t.id === id);
+    },
+
+    formatRupiah: function(amount) {
+        return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    },
+
+    formatDate: function(dateStr) {
+        const d = new Date(dateStr);
+        return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    },
+
+    formatDateTime: function(dateStr) {
+        const d = new Date(dateStr);
+        return d.toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    },
+
+    getToday: function() {
+        return new Date().toISOString().split('T')[0];
+    }
+};
